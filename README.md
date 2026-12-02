@@ -137,3 +137,12 @@ identity over the untrusted `relay-websocket-v1` transport:
 (MV3 extension), `proxy-cli/` (terminal demo proxy). `LOGIN.md` runs
 the demo login end to end and records why suomi.fi itself is not
 directly reachable from a clean-Chrome extension.
+
+## Status & Estonian eID web support
+
+This repository is a research project that proved Finnish FINEID cards
+have no browser-native web path without local middleware or a bridge.
+Production **Estonian eID (Web eID)** browser support — including macOS
+Safari and iOS Safari over both NFC and USB-C readers — was later built
+in the sibling `refineid-apple` repository; see the final section of
+`RESEARCH.md` for a summary.

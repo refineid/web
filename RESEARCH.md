@@ -200,3 +200,36 @@ card middleware on the user's machine.
 - **Simplest card-present desktop signing remains extension → native host
   → local PC/SC** (classic web-eid model), skipping the phone entirely
   when the reader is on the desk.
+
+## Later development: Estonian eID Web eID in `refineid-apple` (Nov 2026)
+
+This repository established that **Finnish FINEID** has no zero-install
+browser path: WebUSB blocks CCID class `0x0B`, MV3 extensions gain no USB
+privilege, and Finnish relying parties (such as Suomi.fi) do not speak
+Web eID — they require OS/PKCS#11 mTLS middleware or external login flows.
+
+Estonian eID relying parties (`www.eesti.ee`, `tara.ria.ee`) differ
+because they speak the **Web eID** browser protocol, which is built
+around a browser extension plus a native/app bridge. Subsequent work in
+the sibling repository `refineid-apple` (PRs `#597`, `#600`, `#614`,
+`#616`, `#618`) implemented and shipped Estonian eID web support outside
+this research repo:
+
+- **macOS Safari Web eID:** RefineID's Safari Web Extension handles Web
+  eID authentication and signing with Estonian PIN 1 / PIN 2 wording and
+  guided Safari extension enablement.
+- **iOS Safari Web eID (NFC and USB-C readers):**
+  - Unambiguous local authentication runs in-Safari via native
+    `SecKeyCreateSignature` over CryptoTokenKit (`com.apple.token`) with
+    native iOS PIN and NFC sheets and single-use fresh-PIN lease/receipt
+    attestation (`Pin1Memory` transport-epoch isolation, mid-command NFC
+    fail-closed handling).
+  - Unprimed NFC cards, RAPP remote tokens, ambiguous multi-card states,
+    and PIN 2 signing hand off cleanly to `RefineID.app`.
+  - Per `refineid-apple` PR `#618`, real iPhone hardware runs covered
+    EstEID 2025 NFC priming and in-Safari Web eID authentication against
+    `www.eesti.ee` / `tara.ria.ee` over both USB-C reader and NFC.
+
+This repository remains the historical web research log and
+`relay-websocket-v1` PoC; production Web eID implementation lives in the
+platform repositories (starting with `refineid-apple`).
