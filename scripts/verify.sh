@@ -57,29 +57,6 @@ run() {
   fi
 }
 
-# Path dependencies of a crate that are missing on disk (e.g. a sibling
-# refineid-core checkout).
-missing_path_deps() {
-  local crate="$1" dep
-  sed -n 's/.*{.*path *= *"\([^"]*\)".*/\1/p' "$crate/Cargo.toml" | while read -r dep; do
-    [[ -e "$crate/$dep/Cargo.toml" ]] || echo "$dep"
-  done
-}
-
-# Dependencies of a crate that come from the sibling refineid-core checkout.
-core_deps() {
-  sed -n 's/^\([A-Za-z0-9_-]*\) *= *{.*path *= *"[^"]*refineid-core[^"]*".*/\1/p' "$1/Cargo.toml"
-}
-
-# Moves the refineid-core entries of a crate's Cargo.lock to the current core
-# checkout; every other locked dependency stays as committed.
-refresh_core_lock() {
-  local manifest="$1/Cargo.toml" dep
-  for dep in $(core_deps "$1"); do
-    cargo update -q --manifest-path "$manifest" -p "$dep" || return 1
-  done
-}
-
 # JavaScript and HTML formatting.
 if [[ -x node_modules/.bin/prettier ]]; then
   run "prettier" node_modules/.bin/prettier --check .
@@ -133,22 +110,13 @@ else
   run "mtls selftest" python3 poc-mtls/selftest.py
 fi
 
-# Rust crates. RefineID tracks refineid-core main: the core entries of each
-# Cargo.lock are refreshed first, then --locked holds everything else.
+# Use each research prototype's committed dependency lockfile.
 for crate in "${rust_crates[@]}"; do
   if ! command -v cargo >/dev/null 2>&1; then
     unavailable "$crate" "cargo not installed"
     continue
   fi
-  missing="$(missing_path_deps "$crate")"
-  if [[ -n "$missing" ]]; then
-    unavailable "$crate" "missing path dependency $(echo "$missing" | head -n 1)"
-    continue
-  fi
   manifest="$crate/Cargo.toml"
-  if [[ -n "$(core_deps "$crate")" ]]; then
-    run "$crate core lock" refresh_core_lock "$crate"
-  fi
   run "$crate fmt" cargo fmt --manifest-path "$manifest" --check
   run "$crate clippy" cargo clippy -q --locked --manifest-path "$manifest" --all-targets \
     -- -D warnings

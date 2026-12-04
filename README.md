@@ -13,8 +13,8 @@ other, non-card features may yet live here, but nothing in this repository
 is developed or supported for the time being.
 
 The code below is the research prototype that established this. It is kept
-as a record and is not kept building against the current refineid-core.
-
+as a record. The relay clients pin the historical RefineID Core revision
+whose pairing API they use.
 
 Target: one self-contained page for browser-based document signing, with direct
 USB card access and no installed helper or application backend.
@@ -65,18 +65,16 @@ fails or is unavailable. A check is unavailable when its tool or prerequisite is
 missing; `--allow-unavailable` downgrades that to `SKIPPED` so a partial setup
 can still pass, and the summary line counts skipped checks separately.
 
-| Check                                                | Needs                                                                            |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------- |
-| prettier                                             | `npm ci` (local `node_modules`)                                                  |
-| ruff check, ruff format                              | ruff in `.venv/bin` or on `PATH`                                                 |
-| shellcheck                                           | shellcheck                                                                       |
-| protocol tests, webusb harness                       | Node.js                                                                          |
-| mtls selftest                                        | python3 (3.10+) and the local test PKI from `poc-mtls/mkcerts.sh`                |
-| relay, proxy-cli, wasm-requester (fmt, clippy, test) | cargo; proxy-cli and wasm-requester also need a sibling `refineid-core` checkout |
+| Check                                                | Needs                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------------- |
+| prettier                                             | `npm ci` (local `node_modules`)                                   |
+| ruff check, ruff format                              | ruff in `.venv/bin` or on `PATH`                                  |
+| shellcheck                                           | shellcheck                                                        |
+| protocol tests, webusb harness                       | Node.js                                                           |
+| mtls selftest                                        | python3 (3.10+) and the local test PKI from `poc-mtls/mkcerts.sh` |
+| relay, proxy-cli, wasm-requester (fmt, clippy, test) | cargo                                                             |
 
-RefineID tracks refineid-core main. Before the Cargo checks, the script moves the
-refineid-core entries of each `Cargo.lock` to the sibling checkout
-(`cargo update -p <core crate>`); commit the refreshed lock files with the change.
+Cargo uses the committed lockfiles for all three crates.
 Clippy and the tests then run with `--locked`, so no other dependency moves.
 Clippy runs with `-D warnings`.
 

@@ -77,3 +77,15 @@
 - Run `scripts/verify.sh` before handing over a change; it runs every
   format/lint check and test suite. Its prerequisites are listed in
   `README.md` under "Automated tests".
+
+## Review
+
+The front agent normally self-reviews prototype changes and runs the repository
+checks. For a bounded uncertainty, request a focused local review if available.
+Use independent deep review for changes to credentials, signing, trust, protocol
+meaning, release integrity or agent authority. Keep reviews local and use no
+additional paid agents. If required review is unavailable, stop and report the blocker before merging.
+Run one reviewer at a time. The front agent can close a clean review or one
+where every finding has been refuted with evidence. Apply and verify accepted
+fixes first. Request another model only on a revised diff if a material question
+remains. Apply the deep-review rule to newly introduced behavior.

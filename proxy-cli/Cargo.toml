@@ -13,7 +13,7 @@ path = "src/main.rs"
 [dependencies]
 futures = "0.3.34"
 getrandom = "0.3.4"
-refineid-rapp = { version = "26.9.26", path = "../../../refineid-core/crates/rapp" }
+refineid-rapp = { git = "https://github.com/refineid/refineid-core.git", rev = "1b4c787f91f496d8dcb4a475177f56d88d4dddb4" }
 refineid-relay-poc = { version = "0.1.0", path = "../relay" }
 sha2 = "0.10.9"
 tokio = { version = "1.53.1", features = ["full"] }
