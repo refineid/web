@@ -85,5 +85,7 @@ checks. For a bounded uncertainty, request a focused local review if available.
 Use independent deep review for changes to credentials, signing, trust, protocol
 meaning, release integrity or agent authority. Keep reviews local and use no
 additional paid agents. If required review is unavailable, stop and report the blocker before merging.
-Run one reviewer at a time. Verify findings and apply accepted fixes first. Only
-request another model on the revised diff if a material question remains.
+Run one reviewer at a time. The front agent can close a clean review or one
+where every finding has been refuted with evidence. Apply and verify accepted
+fixes first. Request another model only on a revised diff if a material question
+remains. Apply the deep-review rule to newly introduced behavior.
