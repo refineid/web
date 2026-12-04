@@ -59,7 +59,7 @@
 ## Style (sniffed from sibling repos, proto phase)
 
 - One-line header on every source file, comment syntax to match:
-  `Copyright 2026 Petri Koistinen. Licensed under the Apache License, Version 2.0.`
+  `Copyright YEAR Petri Koistinen. Licensed under the Apache License, Version 2.0.`
   No headers in Markdown docs. Keep the repo LICENSE file as-is.
 - Sources are ASCII-only: no smart quotes, em dashes, or ellipsis
   characters in code. Markdown prose may use normal typography.
